@@ -1,0 +1,25 @@
+name: DisplayDeX
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget: { iOS: "16.0" }
+packages:
+  ScalingEngine: { path: . }
+targets:
+  DisplayDeX:
+    type: application
+    platform: iOS
+    sources: [App]
+    dependencies: [{ package: ScalingEngine }]
+    info:
+      path: App/Info.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: true
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleExternalDisplayNonInteractive:
+              - UISceneConfigurationName: External
+                UISceneDelegateClassName: $(PRODUCT_MODULE_NAME).ExternalSceneDelegate
+    settings:
+      base: { PRODUCT_BUNDLE_IDENTIFIER: com.example.displaydex, SWIFT_VERSION: "5.9" }
