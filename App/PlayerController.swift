@@ -16,16 +16,18 @@ final class PlayerController {
     func stop() { webView.stopLoading(); webView.load(URLRequest(url: URL(string: "about:blank")!)) }
 }
 
-/// Applies a Layout to the web view with a GPU-composited Core Animation transform.
+/// Applies an engine result to the web view with a GPU-composited Core Animation transform.
 struct PlayerSurface: UIViewRepresentable {
     let webView: WKWebView
-    let layout: Layout
+    let target: Rect
+    let contentSize: Size
+
     func makeUIView(context: Context) -> UIView {
         let v = UIView(); v.clipsToBounds = true; v.backgroundColor = .black; v.addSubview(webView); return v
     }
     func updateUIView(_ v: UIView, context: Context) {
         if webView.superview !== v { v.addSubview(webView) }
-        let c = layout.contentSize, f = layout.frame
+        let c = contentSize, f = target
         UIView.animate(withDuration: 0.25, delay: 0, options: [.beginFromCurrentState, .curveEaseOut]) {
             webView.transform = .identity
             webView.bounds = CGRect(x: 0, y: 0, width: c.width, height: c.height)
